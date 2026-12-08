@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - ePlayerScout</title>
+</head>
+<body>
+
+<h1>404 - Resource Not Found</h1>
+
+<p th:text="${errorMessage}">
+    The requested resource could not be found.
+</p>
+
+<p>The resource may not exist or may have been deleted.</p>
+
+<a th:href="@{/}">Back to Home</a>
+<br>
+<a th:href="@{/players}">Back to Players</a>
+
+</body>
+</html>

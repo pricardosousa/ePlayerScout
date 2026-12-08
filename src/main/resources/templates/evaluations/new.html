@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Evaluation - ePlayer Scout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Page header -->
+    <div class="page-header">
+        <h1>New Scout Evaluation</h1>
+
+        <a class="btn btn-secondary"
+           th:href="@{/evaluations/player/{id}(id=${player.id})}">
+            Back to Evaluations
+        </a>
+    </div>
+
+    <!-- Player information -->
+    <h2 th:text="${player.nickname}"></h2>
+
+    <p class="muted">
+        <span th:text="${player.platform}"></span> |
+        <span th:text="${player.favouriteGame}"></span>
+    </p>
+
+    <!-- Evaluation form -->
+    <div class="card form-card">
+
+        <h2>Player Performance Evaluation</h2>
+
+        <p>Evaluate the player's skills using a rating from 1 to 10.</p>
+
+        <form th:action="@{/evaluations/save/{id}(id=${player.id})}"
+              th:object="${evaluation}" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="scoutName">Scout Name</label>
+                    <input type="text"
+                           th:field="*{scoutName}"
+                           placeholder="Enter scout name"
+                           required>
+                    <span class="error-message"
+                          th:errors="*{scoutName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="technicalSkill">Technical Skill (1-10)</label>
+                    <input type="number"
+                           th:field="*{technicalSkill}"
+                           placeholder="Enter rating"
+                           min="1" max="10" required>
+                    <span class="error-message"
+                          th:errors="*{technicalSkill}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamwork">Teamwork (1-10)</label>
+                    <input type="number"
+                           th:field="*{teamwork}"
+                           placeholder="Enter rating"
+                           min="1" max="10" required>
+                    <span class="error-message"
+                          th:errors="*{teamwork}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="communication">Communication (1-10)</label>
+                    <input type="number"
+                           th:field="*{communication}"
+                           placeholder="Enter rating"
+                           min="1" max="10" required>
+                    <span class="error-message"
+                          th:errors="*{communication}"></span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="comments">Comments (Optional)</label>
+                    <textarea th:field="*{comments}"
+                              rows="5"
+                              placeholder="Describe the player's strengths and areas for improvement..."></textarea>
+                </div>
+
+            </div>
+
+            <!-- Form actions -->
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Save Evaluation
+                </button>
+
+                <a class="btn btn-secondary"
+                   th:href="@{/evaluations/player/{id}(id=${player.id})}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

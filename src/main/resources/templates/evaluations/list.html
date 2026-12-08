@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout Evaluations - ePlayer Scout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Page header -->
+    <div class="page-header">
+
+        <h1>Scout Evaluations</h1>
+
+        <div class="actions">
+
+            <a class="btn btn-secondary"
+               th:href="@{/players}">
+                Back to Players
+            </a>
+
+            <a class="btn btn-primary"
+               th:href="@{/evaluations/new/{id}(id=${player.id})}">
+                + Add New Evaluation
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Player information -->
+    <div class="player-summary">
+
+        <h2 th:text="${player.nickname}"></h2>
+
+        <p>
+            <span th:text="${player.platform}"></span>
+            |
+            <span th:text="${player.favouriteGame}"></span>
+        </p>
+
+    </div>
+
+    <p>Review scout feedback and player performance ratings.</p>
+
+    <!-- Evaluations table -->
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Scout Name</th>
+                <th>Technical Skill</th>
+                <th>Teamwork</th>
+                <th>Communication</th>
+                <th>Comments</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <!-- Empty evaluations message -->
+            <tr th:if="${#lists.isEmpty(evaluations)}">
+                <td colspan="7" class="empty-state">
+                    No evaluations available for this player yet.
+                </td>
+            </tr>
+
+            <!-- Evaluation records -->
+            <tr th:each="evaluation : ${evaluations}">
+
+                <td th:text="${evaluation.id}"></td>
+
+                <td th:text="${evaluation.scoutName}"></td>
+
+                <!-- Technical skill score -->
+                <td>
+                    <span class="score"
+                          th:classappend="${evaluation.technicalSkill >= 8 ? 'score-high' : (evaluation.technicalSkill >= 5 ? 'score-medium' : 'score-low')}"
+                          th:text="|${evaluation.technicalSkill}/10|">
+                    </span>
+                </td>
+
+                <!-- Teamwork score -->
+                <td>
+                    <span class="score"
+                          th:classappend="${evaluation.teamwork >= 8 ? 'score-high' : (evaluation.teamwork >= 5 ? 'score-medium' : 'score-low')}"
+                          th:text="|${evaluation.teamwork}/10|">
+                    </span>
+                </td>
+
+                <!-- Communication score -->
+                <td>
+                    <span class="score"
+                          th:classappend="${evaluation.communication >= 8 ? 'score-high' : (evaluation.communication >= 5 ? 'score-medium' : 'score-low')}"
+                          th:text="|${evaluation.communication}/10|">
+                    </span>
+                </td>
+
+                <!-- Scout comments -->
+                <td class="evaluation-comments"
+                    th:text="${#strings.isEmpty(evaluation.comments) ? 'No comments' : evaluation.comments}">
+                </td>
+
+                <!-- Evaluation actions -->
+                <td>
+
+                    <div class="actions">
+
+                        <a class="btn btn-secondary btn-small"
+                           th:href="@{/evaluations/edit/{id}(id=${evaluation.id})}">
+                            Edit
+                        </a>
+
+                        <form th:action="@{/evaluations/delete/{id}(id=${evaluation.id})}"
+                              sec:authorize="hasRole('ADMIN')"
+                              method="post"
+                              style="display: inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this evaluation?');">
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-small">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <!-- Statistics navigation -->
+    <a class="btn btn-primary"
+       th:href="@{/players/statistics/{id}(id=${player.id})}">
+        View Player Statistics
+    </a>
+
+</div>
+
+</body>
+</html>

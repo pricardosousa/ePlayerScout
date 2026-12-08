@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Statistics - ePlayer Scout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Page header -->
+    <div class="page-header">
+        <h1>Player Statistics</h1>
+
+        <a class="btn btn-secondary"
+           th:href="@{/players}">
+            Back to Players
+        </a>
+    </div>
+
+    <!-- Player information -->
+    <div class="player-summary">
+
+        <h2 th:text="${player.nickname}"></h2>
+
+        <p>
+            <span th:text="${player.platform}"></span>
+            |
+            <span th:text="${player.favouriteGame}"></span>
+        </p>
+
+    </div>
+
+    <!-- Match statistics cards -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-label">Total Matches</div>
+            <div class="stat-value"
+                 th:text="${totalMatches}"></div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Wins</div>
+            <div class="stat-value stat-positive"
+                 th:text="${player.wins}"></div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Losses</div>
+            <div class="stat-value stat-negative"
+                 th:text="${player.losses}"></div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Win Rate</div>
+            <div class="stat-value stat-positive">
+                <span th:text="${#numbers.formatDecimal(winRate, 1, 2)}"></span>%
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Match performance -->
+    <div class="card">
+
+        <h2>Match Performance</h2>
+
+        <div class="rating-header">
+            <span>Win Rate</span>
+
+            <span class="rating-number">
+                <span th:text="${#numbers.formatDecimal(winRate, 1, 2)}"></span>%
+            </span>
+        </div>
+
+        <div class="progress-track"
+             th:classappend="${totalMatches > 0 ? 'match-progress' : ''}">
+
+            <div class="progress-fill"
+                 th:style="|width: ${winRate}%;|">
+            </div>
+
+        </div>
+
+        <div class="rating-header">
+            <p>
+                <span th:text="${player.wins}"></span> Wins
+            </p>
+
+            <p>
+                <span th:text="${player.losses}"></span> Losses
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Scout performance -->
+    <div class="card">
+
+        <h2>Scout Performance Ratings</h2>
+
+        <p>
+            Total Evaluations:
+            <strong th:text="${totalEvaluations}"></strong>
+        </p>
+
+        <p th:if="${totalEvaluations == 0}">
+            No scout evaluations available yet.
+        </p>
+
+        <div th:if="${totalEvaluations > 0}">
+
+            <!-- Technical skill -->
+            <div class="rating-item">
+
+                <div class="rating-header">
+                    <span>Technical Skill</span>
+
+                    <span class="rating-number">
+                        <span th:text="${#numbers.formatDecimal(averageTechnicalSkill, 1, 2)}"></span>/10
+                    </span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         th:style="|width: ${averageTechnicalSkill * 10}%;|">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Teamwork -->
+            <div class="rating-item">
+
+                <div class="rating-header">
+                    <span>Teamwork</span>
+
+                    <span class="rating-number">
+                        <span th:text="${#numbers.formatDecimal(averageTeamwork, 1, 2)}"></span>/10
+                    </span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         th:style="|width: ${averageTeamwork * 10}%;|">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Communication -->
+            <div class="rating-item">
+
+                <div class="rating-header">
+                    <span>Communication</span>
+
+                    <span class="rating-number">
+                        <span th:text="${#numbers.formatDecimal(averageCommunication, 1, 2)}"></span>/10
+                    </span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         th:style="|width: ${averageCommunication * 10}%;|">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Overall rating -->
+            <div class="overall-rating">
+
+                <div class="stat-label">Overall Rating</div>
+
+                <div class="stat-value">
+                    <span th:text="${#numbers.formatDecimal(overallRating, 1, 2)}"></span>/10
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <a class="btn btn-primary"
+       th:href="@{/evaluations/player/{id}(id=${player.id})}">
+        View Evaluations
+    </a>
+
+</div>
+
+</body>
+</html>
