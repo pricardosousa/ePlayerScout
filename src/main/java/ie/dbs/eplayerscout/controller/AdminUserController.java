@@ -5,7 +5,7 @@ import ie.dbs.eplayerscout.service.AppUserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.security.access.AccessDeniedException;
 @Controller
 @RequestMapping("/admin/users")
 public class AdminUserController {
@@ -107,5 +107,59 @@ public class AdminUserController {
         }
 
         return "redirect:/admin/users";
+    }
+    // Display the password reset form
+    @GetMapping("/{id}/reset-password")
+    public String showResetPasswordForm(
+            @PathVariable Long id,
+            Model model) {
+
+        AppUser user = userService.findById(id);
+
+        if ("ADMIN".equals(user.getRole())) {
+            throw new AccessDeniedException("Access denied");
+        }
+
+        model.addAttribute("user", user);
+
+        return "admin/users/reset-password";
+    }
+    // Reset the selected user's password
+    @PostMapping("/{id}/reset-password")
+    public String resetPassword(
+            @PathVariable Long id,
+            @RequestParam String newPassword,
+            @RequestParam String confirmPassword,
+            Model model) {
+
+        AppUser user = userService.findById(id);
+
+        if ("ADMIN".equals(user.getRole())) {
+            throw new AccessDeniedException("Access denied");
+        }
+
+        model.addAttribute("user", user);
+
+        // Check password confirmation
+        if (!newPassword.equals(confirmPassword)) {
+
+            model.addAttribute("error",
+                    "Passwords do not match");
+
+            return "admin/users/reset-password";
+        }
+
+        try {
+
+            userService.resetPassword(id, newPassword);
+
+        } catch (IllegalArgumentException ex) {
+
+            model.addAttribute("error", ex.getMessage());
+
+            return "admin/users/reset-password";
+        }
+
+        return "redirect:/admin/users?passwordReset";
     }
 }

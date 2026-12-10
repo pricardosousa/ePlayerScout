@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit My Profile - ePlayer Scout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Page header -->
+    <div class="page-header">
+        <h1>Edit My Profile</h1>
+
+        <a th:href="@{/}"
+           class="btn btn-secondary">
+            Back to Home
+        </a>
+    </div>
+
+    <!-- Player profile registration form -->
+    <div class="form-card">
+
+        <h2>My Player Information</h2>
+
+        <p>Update your profile and gaming statistics.</p>
+
+        <form th:action="@{/my-profile/update}"
+              th:object="${player}"
+              method="post">
+
+            <div class="form-grid">
+
+                <!-- Nickname -->
+                <div class="form-group">
+                    <label for="nickname">Nickname</label>
+                    <input type="text"
+                           th:field="*{nickname}"
+                           placeholder="Enter your nickname"
+                           maxlength="50"
+                           required>
+                    <span th:errors="*{nickname}"
+                          class="error-message"></span>
+                </div>
+
+                <!-- Real name -->
+                <div class="form-group">
+                    <label for="realName">Real Name</label>
+                    <input type="text"
+                           th:field="*{realName}"
+                           placeholder="Enter your real name"
+                           maxlength="100"
+                           required>
+                    <span th:errors="*{realName}"
+                          class="error-message"></span>
+                </div>
+
+                <!-- Platform -->
+                <div class="form-group">
+                    <label for="platform">Platform</label>
+                    <select th:field="*{platform}" required>
+                        <option value="">Select Platform</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                        <option value="PC">PC</option>
+                        <option value="Nintendo">Nintendo</option>
+                        <option value="Mobile">Mobile</option>
+                    </select>
+                    <span th:errors="*{platform}"
+                          class="error-message"></span>
+                </div>
+
+                <!-- Favourite game -->
+                <div class="form-group">
+                    <label for="favouriteGame">Favourite Game</label>
+                    <input type="text"
+                           th:field="*{favouriteGame}"
+                           placeholder="Enter your favourite game"
+                           maxlength="100"
+                           required>
+                    <span th:errors="*{favouriteGame}"
+                          class="error-message"></span>
+                </div>
+
+                <!-- Wins -->
+                <div class="form-group">
+                    <label for="wins">Wins</label>
+                    <input type="number"
+                           th:field="*{wins}"
+                           min="0"
+                           required>
+                    <span th:errors="*{wins}"
+                          class="error-message"></span>
+                </div>
+
+                <!-- Losses -->
+                <div class="form-group">
+                    <label for="losses">Losses</label>
+                    <input type="number"
+                           th:field="*{losses}"
+                           min="0"
+                           required>
+                    <span th:errors="*{losses}"
+                          class="error-message"></span>
+                </div>
+
+            </div>
+
+            <!-- Form actions -->
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Save Changes
+                </button>
+
+                <a th:href="@{/my-profile}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

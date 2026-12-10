@@ -9,7 +9,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
-
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.JoinColumn;
 @Entity
 public class PlayerProfile {
 
@@ -39,6 +40,10 @@ public class PlayerProfile {
     @NotNull(message = "Number of losses is required")
     @Min(value = 0, message = "Losses cannot be negative")
     private Integer losses;
+    // Link the player profile to a registered user account
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
+    private AppUser user;
 
     public Long getId() {
         return id;
@@ -100,5 +105,11 @@ public class PlayerProfile {
 
 
     }
+    public AppUser getUser() {
+        return user;
+    }
 
+    public void setUser(AppUser user) {
+        this.user = user;
+    }
 }

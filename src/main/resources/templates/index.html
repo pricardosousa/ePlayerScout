@@ -8,7 +8,7 @@
     <title>ePlayer Scout</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
+<body class="home-page">
 
 <div class="container">
 
@@ -50,6 +50,7 @@
                   sec:authorize="hasRole('SCOUT')">
                 SCOUT
             </span>
+            <span class="role-badge" sec:authorize="hasRole('PLAYER')">PLAYER</span>
         </div>
 
         <form th:action="@{/logout}" method="post">
@@ -69,8 +70,16 @@
             Discover and evaluate eSports gaming talent.
         </p>
 
-        <a class="btn" th:href="@{/players}">
+        <a class="btn"
+           sec:authorize="hasAnyRole('ADMIN', 'SCOUT')"
+           th:href="@{/players}">
             View Player Profiles
+        </a>
+
+        <a class="btn"
+           sec:authorize="hasRole('PLAYER')"
+           th:href="@{/my-profile}">
+            My Profile
         </a>
         <a class="btn btn-secondary"
            th:href="@{/admin/users}"

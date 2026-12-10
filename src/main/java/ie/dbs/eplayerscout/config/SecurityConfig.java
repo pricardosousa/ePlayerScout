@@ -24,9 +24,13 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers("/css/**").permitAll()
+                        .requestMatchers("/css/**", "/images/**").permitAll()
+
+                        .requestMatchers("/register").permitAll()
 
                         .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                        .requestMatchers("/my-profile", "/my-profile/**").hasRole("PLAYER")
 
                         .requestMatchers("/players/new").hasRole("ADMIN")
 

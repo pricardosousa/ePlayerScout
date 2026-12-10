@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Evaluations - ePlayer Scout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Page header -->
+    <div class="page-header">
+        <h1>My Evaluations</h1>
+
+        <a th:href="@{/my-profile}"
+           class="btn btn-secondary">
+            Back to My Profile
+        </a>
+    </div>
+
+    <!-- Player information -->
+    <div class="card">
+
+        <h2 th:text="${player.nickname}"></h2>
+
+        <p class="text-muted">
+            View the professional evaluations received from scouts.
+        </p>
+
+    </div>
+
+    <!-- Empty evaluations message -->
+    <div class="card" th:if="${#lists.isEmpty(evaluations)}">
+
+        <h2>No Evaluations Yet</h2>
+
+        <p class="text-muted">
+            You have not received any scout evaluations yet.
+        </p>
+
+    </div>
+
+    <!-- Evaluation cards -->
+    <div class="card" th:each="evaluation : ${evaluations}">
+
+        <h2>Scout Evaluation</h2>
+
+        <p>
+            Evaluated by:
+            <strong th:text="${evaluation.scoutName}"></strong>
+        </p>
+
+        <div class="form-grid">
+
+            <div>
+                <h3>Technical Skill</h3>
+                <p th:text="${evaluation.technicalSkill + '/10'}"></p>
+            </div>
+
+            <div>
+                <h3>Teamwork</h3>
+                <p th:text="${evaluation.teamwork + '/10'}"></p>
+            </div>
+
+            <div>
+                <h3>Communication</h3>
+                <p th:text="${evaluation.communication + '/10'}"></p>
+            </div>
+
+        </div>
+
+        <h3>Scout Comments</h3>
+
+        <p th:text="${#strings.isEmpty(evaluation.comments)
+            ? 'No comments provided.'
+            : evaluation.comments}">
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

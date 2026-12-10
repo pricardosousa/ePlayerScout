@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
 import ie.dbs.eplayerscout.service.ScoutEvaluationService;
+import org.springframework.web.bind.WebDataBinder;
 @Controller
 @RequestMapping("/players")
 public class PlayerProfileController {
@@ -22,6 +23,17 @@ public class PlayerProfileController {
 
         this.service = service;
         this.evaluationService = evaluationService;
+    }// Restrict which fields can be submitted through the form
+    @InitBinder("player")
+    public void configureBinding(WebDataBinder binder) {
+        binder.setAllowedFields(
+                "nickname",
+                "realName",
+                "platform",
+                "favouriteGame",
+                "wins",
+                "losses"
+        );
     }
     // Display all players
     @GetMapping
@@ -47,7 +59,11 @@ public class PlayerProfileController {
             return "players/new";
         }
 
+        player.setId(null);
+        player.setUser(null);
+
         service.save(player);
+
         return "redirect:/players";
     }
 

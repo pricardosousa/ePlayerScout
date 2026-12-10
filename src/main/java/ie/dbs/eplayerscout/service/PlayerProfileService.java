@@ -9,6 +9,7 @@ import java.util.List;
 import ie.dbs.eplayerscout.exception.ResourceNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.util.Optional;
 @Service
 public class PlayerProfileService {
     private static final Logger logger =
@@ -29,6 +30,14 @@ public class PlayerProfileService {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Player not found with ID: " + id));
+    }// Find a player profile by its linked user account
+    public Optional<PlayerProfile> findByUserId(Long userId) {
+        return repository.findByUserId(userId);
+    }
+
+    // Check if a user already has a player profile
+    public boolean existsByUserId(Long userId) {
+        return repository.existsByUserId(userId);
     }
 
     // Create or update a player

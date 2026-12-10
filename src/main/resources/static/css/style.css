@@ -622,3 +622,30 @@ textarea::placeholder {
         font-size: 23px;
     }
 }
+
+/* Esports background for the login page */
+body.login-page {
+    background-image:
+            linear-gradient(rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)),
+            url('/images/esports-background.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+/* Esports background for the home page */
+body.home-page {
+    background-image:
+            linear-gradient(rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)),
+            url('/images/esports-background.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}

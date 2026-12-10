@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ePlayer Scout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Page header -->
+    <div class="page-header">
+        <h1>My Profile</h1>
+
+        <a th:href="@{/}"
+           class="btn btn-secondary">
+            Back to Home
+        </a>
+    </div>
+
+    <!-- Player information -->
+    <div class="card">
+
+        <h2 th:text="${player.nickname}"></h2>
+
+        <p class="text-muted">
+            Your personal gaming profile
+        </p>
+
+        <div class="form-grid">
+
+            <div>
+                <h3>Real Name</h3>
+                <p th:text="${player.realName}"></p>
+            </div>
+
+            <div>
+                <h3>Username</h3>
+                <p th:text="${user.username}"></p>
+            </div>
+
+            <div>
+                <h3>Platform</h3>
+                <p th:text="${player.platform}"></p>
+            </div>
+
+            <div>
+                <h3>Favourite Game</h3>
+                <p th:text="${player.favouriteGame}"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Gaming statistics -->
+    <div class="card">
+
+        <h2>My Gaming Statistics</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <h3>Wins</h3>
+                <p th:text="${player.wins}"></p>
+            </div>
+
+            <div>
+                <h3>Losses</h3>
+                <p th:text="${player.losses}"></p>
+            </div>
+
+            <div>
+                <h3>Total Matches</h3>
+                <p th:text="${player.wins + player.losses}"></p>
+            </div>
+
+            <div>
+                <h3>Win Rate</h3>
+
+                <p th:text="${(player.wins + player.losses) == 0
+                    ? '0.0%'
+                    : #numbers.formatDecimal(
+                    player.wins * 100.0 /
+                    (player.wins + player.losses), 1, 1) + '%'}">
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Profile actions -->
+        <div class="form-actions">
+
+            <a th:href="@{/my-profile/edit}"
+               class="btn btn-primary">
+                Edit My Profile
+            </a>
+            <a th:href="@{/my-profile/evaluations}"
+               class="btn btn-secondary">
+                My Evaluations
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

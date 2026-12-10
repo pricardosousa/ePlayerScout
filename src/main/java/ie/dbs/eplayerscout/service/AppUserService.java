@@ -23,7 +23,12 @@ public class AppUserService {
     public List<AppUser> findAll() {
         return userRepository.findAll();
     }
-
+    // Find a registered user by ID
+    public AppUser findById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("User not found"));
+    }
     // Check if a username already exists
     public boolean usernameExists(String username) {
         return userRepository.existsByUsername(username);
@@ -63,5 +68,30 @@ public class AppUserService {
                 passwordEncoder.encode(user.getPassword()));
 
         return userRepository.save(user);
+    }// Reset a registered user's password
+    public void resetPassword(Long id, String newPassword) {
+
+        AppUser user = findById(id);
+
+        // Prevent administrator password resets through this feature
+        if ("ADMIN".equals(user.getRole())) {
+            throw new IllegalArgumentException(
+                    "Administrator passwords cannot be reset here");
+        }
+
+        // Validate the new password
+        if (newPassword == null || newPassword.isBlank()
+                || newPassword.length() < 8
+                || newPassword.getBytes(
+                java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+
+            throw new IllegalArgumentException(
+                    "Password must have at least 8 characters and a maximum of 72 bytes");
+        }
+
+        // Hash the new password before saving
+        user.setPassword(passwordEncoder.encode(newPassword));
+
+        userRepository.save(user);
     }
 }

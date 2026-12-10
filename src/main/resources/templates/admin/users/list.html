@@ -20,7 +20,11 @@
   </div>
 
   <p>Manage registered users and scout accounts.</p>
-
+  <!-- Password reset success message -->
+  <div th:if="${param.passwordReset != null}"
+       class="login-success">
+    Password reset successfully.
+  </div>
   <div class="card">
 
     <div class="table-wrapper">
@@ -34,6 +38,7 @@
           <th>Email</th>
           <th>Role</th>
           <th>Status</th>
+          <th>Actions</th>
         </tr>
         </thead>
 
@@ -51,7 +56,13 @@
           <td th:text="${user.role}"></td>
 
           <td th:text="${user.enabled ? 'Active' : 'Inactive'}"></td>
-
+          <td>
+            <a th:if="${user.role != 'ADMIN'}"
+               th:href="@{/admin/users/{id}/reset-password(id=${user.id})}"
+               class="btn btn-secondary btn-small">
+              Reset Password
+            </a>
+          </td>
         </tr>
         </tbody>
       </table>
