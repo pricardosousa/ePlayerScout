@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>User Management - ePlayerScout</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>User Management</h1>
+
+    <a th:href="@{/admin/users/new}" class="btn">
+      + New Scout
+    </a>
+  </div>
+
+  <p>Manage registered users and scout accounts.</p>
+
+  <div class="card">
+
+    <div class="table-wrapper">
+
+      <table>
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="user : ${users}">
+
+          <td th:text="${user.id}"></td>
+
+          <td th:text="${user.fullName}"></td>
+
+          <td th:text="${user.username}"></td>
+
+          <td th:text="${user.email}"></td>
+
+          <td th:text="${user.role}"></td>
+
+          <td th:text="${user.enabled ? 'Active' : 'Inactive'}"></td>
+
+        </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+  <a th:href="@{/}" class="btn btn-secondary">
+    Back to Home
+  </a>
+
+</div>
+
+</body>
+</html>

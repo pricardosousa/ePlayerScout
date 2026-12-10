@@ -116,6 +116,10 @@
                     <div class="actions">
 
                         <a class="btn btn-secondary btn-small"
+                           th:if="${#authorization.expression('hasRole(''ADMIN'')')
+           or (#authorization.expression('hasRole(''SCOUT'')')
+           and evaluation.scout != null
+           and evaluation.scout.username == #authentication.name)}"
                            th:href="@{/evaluations/edit/{id}(id=${evaluation.id})}">
                             Edit
                         </a>

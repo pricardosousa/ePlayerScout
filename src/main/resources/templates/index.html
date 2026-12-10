@@ -72,6 +72,11 @@
         <a class="btn" th:href="@{/players}">
             View Player Profiles
         </a>
+        <a class="btn btn-secondary"
+           th:href="@{/admin/users}"
+           sec:authorize="hasRole('ADMIN')">
+            User Management
+        </a>
 
     </section>
 

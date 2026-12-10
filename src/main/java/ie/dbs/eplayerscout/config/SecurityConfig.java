@@ -26,6 +26,8 @@ public class SecurityConfig {
 
                         .requestMatchers("/css/**").permitAll()
 
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+
                         .requestMatchers("/players/new").hasRole("ADMIN")
 
                         .requestMatchers("/players/*/edit").hasRole("ADMIN")

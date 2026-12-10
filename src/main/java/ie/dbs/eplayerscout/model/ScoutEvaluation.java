@@ -8,6 +8,10 @@ import jakarta.validation.constraints.Max;
 
 @Entity
 public class ScoutEvaluation {
+    // User responsible for the evaluation
+    @ManyToOne
+    @JoinColumn(name = "scout_id")
+    private AppUser scout;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -93,5 +97,11 @@ public class ScoutEvaluation {
 
     public ScoutEvaluation() {
 
+    }public AppUser getScout() {
+        return scout;
+    }
+
+    public void setScout(AppUser scout) {
+        this.scout = scout;
     }
 }

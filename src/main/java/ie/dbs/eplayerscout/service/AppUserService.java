@@ -5,6 +5,8 @@ import ie.dbs.eplayerscout.repository.AppUserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class AppUserService {
 
@@ -17,6 +19,11 @@ public class AppUserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // List all registered users
+    public List<AppUser> findAll() {
+        return userRepository.findAll();
+    }
+
     // Check if a username already exists
     public boolean usernameExists(String username) {
         return userRepository.existsByUsername(username);
@@ -27,8 +34,18 @@ public class AppUserService {
         return userRepository.existsByEmail(email);
     }
 
-    // Register a new user
+    // Register a new player account
     public AppUser registerUser(AppUser user) {
+        return createUser(user, "PLAYER");
+    }
+
+    // Create a new scout account
+    public AppUser createScout(AppUser user) {
+        return createUser(user, "SCOUT");
+    }
+
+    // Validate and save a new user
+    private AppUser createUser(AppUser user, String role) {
 
         if (usernameExists(user.getUsername())) {
             throw new IllegalArgumentException("Username already exists");
@@ -38,7 +55,12 @@ public class AppUserService {
             throw new IllegalArgumentException("Email already exists");
         }
 
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setId(null);
+        user.setRole(role);
+        user.setEnabled(true);
+
+        user.setPassword(
+                passwordEncoder.encode(user.getPassword()));
 
         return userRepository.save(user);
     }
