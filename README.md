@@ -1,6 +1,6 @@
-#ePlayerScout
+# ePlayerScout
 
-##Project Overview
+## Project Overview
 
 Developed as part of the Advanced Web Development CA at Dublin Business School (DBS), ePlayerScout is a web application designed to manage and evaluate esports players. The system was created  aiming to help administrators, scouts and players to interact through a centralised platform for player management, performance evaluations and gaming statistics.
 
@@ -12,7 +12,7 @@ All the players can register themselves creating their own gaming profiles and r
 
 The application supports scouting decisions by providing structured performance ratings and player statistics.
 
-##Key Features
+## Key Features
 
 - Player profile management.
 - Create, Read, Update and Delete (CRUD) operations.
@@ -35,7 +35,7 @@ The application supports scouting decisions by providing structured performance 
 - Automated and manual testing.
 - Dark-themed user interface with a custom esports background.
 
-##Technologies Used
+## Technologies Used
 
 - Java 21
 - Spring Boot
@@ -53,7 +53,7 @@ The application supports scouting decisions by providing structured performance 
 - Git and GitHub
 - IntelliJ IDEA
 
-##Application Architecture
+## Application Architecture
 
 The application follows a layered architecture to separate responsibilities and improve maintainability.
 
@@ -67,11 +67,11 @@ The application follows a layered architecture to separate responsibilities and 
 
 The application follows the Model-View-Controller (MVC) design pattern.
 
-##Database Design
+## Database Design
 
 The application uses PostgreSQL as its relational database.
 
-###AppUser
+### AppUser
 
 Stores registered user accounts, including:
 
@@ -85,7 +85,7 @@ Stores registered user accounts, including:
 
 Usernames and email addresses must be unique.
 
-###PlayerProfile
+### PlayerProfile
 
 Stores player information, including:
 
@@ -98,7 +98,7 @@ Stores player information, including:
 - Losses
 - User ID
 
-###ScoutEvaluation
+### ScoutEvaluation
 
 Stores player performance evaluations, including:
 
@@ -111,7 +111,7 @@ Stores player performance evaluations, including:
 - Player ID
 - Scout ID
 
-###Entity Relationships
+### Entity Relationships
 
 - AppUser and PlayerProfile: One-to-One relationship. A registered player can have one personal player profile.
 - PlayerProfile and ScoutEvaluation: One-to-Many relationship. A player can receive multiple evaluations.
@@ -119,7 +119,7 @@ Stores player performance evaluations, including:
 
 Foreign keys are used to establish relationships between the database tables. Legacy player profiles and evaluations may exist without an associated user account.
 
-##Player Statistics
+## Player Statistics
 
 The application calculates and displays:
 
@@ -145,7 +145,7 @@ The application uses Spring Security and database-backed authentication.
 
 User accounts are stored in PostgreSQL, and passwords are protected using BCrypt hashing.
 
-###ADMIN
+### ADMIN
 
 Administrators can:
 
@@ -161,7 +161,7 @@ Administrators can:
 - Create new scout accounts.
 - Reset player and scout passwords.
 
-###SCOUT
+### SCOUT
 
 Scouts can:
 
@@ -173,7 +173,7 @@ Scouts can:
 
 Scouts cannot edit evaluations created by other users, delete evaluations or access administrative user management.
 
-###PLAYER
+### PLAYER
 
 Players can:
 
@@ -186,7 +186,7 @@ Players can:
 
 Players cannot access other players' profiles, create scout evaluations or access administrative functionality.
 
-###Evaluation Ownership
+### Evaluation Ownership
 
 Each new evaluation is associated with the authenticated user who created it.
 
@@ -211,7 +211,7 @@ Registration includes validation for:
 
 Scout accounts are created by administrators rather than through public registration.
 
-##Password Management
+## Password Management
 
 Users who forget their passwords can contact the system administrator.
 
@@ -223,7 +223,7 @@ Administrator accounts cannot be reset through this functionality.
 
 The current implementation uses administrator-assisted password recovery rather than automated email-based recovery.
 
-##Security
+## Security
 
 The application implements the following security controls:
 
@@ -242,7 +242,7 @@ The application implements the following security controls:
 
 Security restrictions are enforced on the server and are not limited to hiding interface buttons.
 
-##Error Handling and Logging
+## Error Handling and Logging
 
 The application provides custom error handling for common application errors.
 
@@ -253,7 +253,7 @@ The application provides custom error handling for common application errors.
 
 Logging supports debugging and monitoring of application behaviour.
 
-##State Management
+## State Management
 
 Spring Security manages authenticated user sessions.
 
@@ -281,9 +281,9 @@ The interface includes:
 
 The esports background image was generated using AI for this academic project.
 
-##Installation and Setup
+## Installation and Setup
 
-###Prerequisites
+### Prerequisites
 
 - Java JDK 21.
 - PostgreSQL.
@@ -291,7 +291,7 @@ The esports background image was generated using AI for this academic project.
 - Git.
 - IntelliJ IDEA or another compatible Java IDE.
 
-###Database Configuration
+### Database Configuration
 
 Create a PostgreSQL database named:
 
@@ -346,7 +346,7 @@ Open the application in a web browser:
 
     http://localhost:8080
 
-###Initial Login Accounts
+### Initial Login Accounts
 
 The application automatically creates the following initial accounts if they do not already exist:
 
@@ -365,9 +365,9 @@ Additional scout accounts can be created by an administrator.
 
 Player accounts can be created through the public registration page.
 
-##Testing
+## Testing
 
-###Automated Testing
+### Automated Testing
 
 JUnit 5 is used to test application initialisation, business logic and input validation.
 
@@ -398,7 +398,7 @@ Tests can be executed through IntelliJ IDEA or by using the Maven Wrapper:
 
 The application context test requires a running PostgreSQL database and the required environment variables.
 
-###Manual Testing
+### Manual Testing
 
 Manual testing has been performed on the following functionality:
 
@@ -422,7 +422,7 @@ Manual testing has been performed on the following functionality:
 
 Browser Developer Tools and PostgreSQL queries were also used to inspect application behaviour and verify security-related functionality.
 
-##Version Control
+## Version Control
 
 Git and GitHub are used to manage the application source code and track development changes.
 
@@ -450,7 +450,7 @@ Possible future improvements include:
 - Database migrations using Flyway or Liquibase.
 - Cloud deployment.
 
-##Author
+## Author
 
 - GitHub: pricardosousa
 - Institution: Dublin Business School
